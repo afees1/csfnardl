@@ -1,0 +1,27 @@
+v 3
+d 'CSFNARDL': module to estimate Cross-Sectionally Augmented Fourier Nonlinear Panel ARDL (MG, PMG) models
+d
+d csfnardl estimates the Cross-Sectionally Augmented Fourier Nonlinear Panel
+d Autoregressive Distributed Lag (CS-Fourier-NARDL) model using Mean Group (MG)
+d or Pooled Mean Group (PMG) estimators. It integrates asymmetric partial sum
+d decompositions, flexible Fourier trigonometric terms for smooth structural breaks,
+d cross-sectional averages with optional observable global factors, Rademacher Panel
+d Wild Bootstrap inference, and asymmetric cumulative dynamic multipliers.
+d
+d KW: panel ARDL
+d KW: nonlinear ARDL
+d KW: NARDL
+d KW: Fourier
+d KW: cross-sectional dependence
+d KW: wild bootstrap
+d KW: dynamic multipliers
+d
+d Requires: Stata version 15.0
+d
+d Distribution-Date: 20261214
+d
+d Author: Afees Salisu, Centre for Econometrics and Applied Research (CEAR), Ibadan, Nigeria
+d Support: email aa.salisu@cear.org.ng
+d
+f csfnardl.ado
+f csfnardl.sthlp

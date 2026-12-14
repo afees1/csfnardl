@@ -1,0 +1,4 @@
+v 3
+d Afees Salisu, Centre for Econometrics and Applied Research (CEAR), Ibadan, Nigeria
+d aa.salisu@cear.org.ng
+p csfnardl Cross-Sectionally Augmented Fourier Nonlinear Panel ARDL (MG, PMG)
