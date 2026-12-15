@@ -1,15 +1,8 @@
 {smcl}
 {* *! version 1.1.0  14dec2026}{...}
-{vieweralsosee "[XT] xtpmg" "help xtpmg"}{...}
-{vieweralsosee "[XT] xtset" "help xtset"}{...}
-{vieweralsosee "[R] bootstrap" "help bootstrap"}{...}
-{vieweralsosee "[G-2] graph twoway" "help twoway"}{...}
-{vieweralsosee "[RPT] putexcel" "help putexcel"}{...}
-{vieweralsosee "[RPT] putdocx" "help putdocx"}{...}
 {viewerjumpto "Syntax" "csfnardl##syntax"}{...}
 {viewerjumpto "Description" "csfnardl##description"}{...}
 {viewerjumpto "Options" "csfnardl##options"}{...}
-{viewerjumpto "Remarks" "csfnardl##remarks"}{...}
 {viewerjumpto "Examples" "csfnardl##examples"}{...}
 {viewerjumpto "Stored results" "csfnardl##results"}{...}
 {viewerjumpto "References" "csfnardl##references"}{...}
@@ -17,360 +10,211 @@
 {title:Title}
 
 {p2colset 5 18 20 2}{...}
-{p2col :{hi:csfnardl} {hline 2}}Cross-Sectionally Augmented Fourier Nonlinear Panel ARDL
-(MG, PMG) with Global Factor, Panel Wild Bootstrap and Dynamic Multipliers{p_end}
+{p2col :{hi:csfnardl} {hline 2}}Cross-Sectionally Augmented Fourier Nonlinear Panel ARDL{p_end}
 {p2colreset}{...}
 
 
 {marker syntax}{...}
 {title:Syntax}
 
-{p 8 16 2}
-{cmd:csfnardl} {depvar} {indepvars} {ifin}{cmd:,}
-{cmd:asym(}{varlist}{cmd:)}
-[{it:options}]{p_end}
+{p 8 17 2}
+{cmd:csfnardl} {depvar} {indepvars} {ifin} {cmd:,} {opt asym(varlist)} [{it:options}]
 
 {synoptset 26 tabbed}{...}
 {synopthdr}
 {synoptline}
-{syntab:Model specification}
-{p2coldent :* {cmd:asym(}{varlist}{cmd:)}}independent variables decomposed into positive
-and negative partial sums{p_end}
-{synopt :{cmd:est}{cmd:imator(}{it:string}{cmd:)}}panel estimator: {cmd:mg} (default)
-or {cmd:pmg}{p_end}
-{synopt :{cmd:l}{cmd:ags(}{it:#}{cmd:)}}ARDL lag order ({it:p} = {it:q}); default is
-{cmd:lags(1)}{p_end}
-{synopt :{cmd:csa}{cmd:lags(}{it:#}{cmd:)}}number of lags for cross-sectional averages
-and global factor; default is {cmd:csalags(2)}{p_end}
-{synopt :{cmd:global(}{varname}{cmd:)}}observable global common factor included
-alongside cross-sectional averages{p_end}
-{synopt :{cmd:four}{cmd:ier(}{it:#}{cmd:)}}number of Fourier frequencies {it:k} (0 to 5);
-default is {cmd:fourier(1)} (set {cmd:0} to omit){p_end}
+{syntab:Model}
+{p2coldent :* {opt asym(varlist)}}regressors decomposed into positive and negative partial sums; must be a subset of {it:indepvars}{p_end}
+{synopt :{opt est:imator(string)}}panel estimator: {cmd:mg} (Mean Group, default) or {cmd:pmg} (Pooled Mean Group){p_end}
+{synopt :{opt l:ags(#)}}ARDL short-run lag order {it:p}; default is {cmd:lags(1)}{p_end}
+{synopt :{opt csa:lags(#)}}lag order for cross-sectional averages (and global factor); default is {cmd:csalags(2)}{p_end}
+{synopt :{opt global(varname)}}observable common global factor included alongside cross-sectional averages{p_end}
+{synopt :{opt four:ier(#)}}cumulative Fourier frequency {it:k} (0 to 5); default is {cmd:fourier(1)}{p_end}
 
-{syntab:Automatic selection}
-{synopt :{opt autol:ag}}automatically select optimal ARDL lag order via AIC or BIC{p_end}
-{synopt :{opt autof:ourier}}automatically select optimal Fourier frequency {it:k} via AIC
-or BIC{p_end}
-{synopt :{cmd:maxl}{cmd:ag(}{it:#}{cmd:)}}maximum ARDL lag order for grid search (1 to 8);
-default is {cmd:maxlag(3)}{p_end}
-{synopt :{cmd:maxf}{cmd:ourier(}{it:#}{cmd:)}}maximum Fourier frequency {it:k} for grid
-search (1 to 5); default is {cmd:maxfourier(3)}{p_end}
-{synopt :{cmd:ic(}{it:string}{cmd:)}}information criterion for grid search: {cmd:bic}
-(default) or {cmd:aic}{p_end}
+{syntab:Automatic Selection}
+{synopt :{opt autol:ag}}select optimal ARDL lag order {it:p} via grid search{p_end}
+{synopt :{opt autof:ourier}}select optimal Fourier frequency {it:k} via grid search{p_end}
+{synopt :{opt maxl:ag(#)}}maximum ARDL lag order for grid search (1 to 8); default is {cmd:maxlag(3)}{p_end}
+{synopt :{opt maxf:ourier(#)}}maximum Fourier frequency for grid search (1 to 5); default is {cmd:maxfourier(3)}{p_end}
+{synopt :{opt ic(string)}}information criterion for grid search: {cmd:bic} (default) or {cmd:aic}{p_end}
 
-{syntab:Dynamic multipliers}
-{synopt :{opt dmp:lot}}plot asymmetric cumulative dynamic multipliers for each variable
-in {cmd:asym()}{p_end}
-{synopt :{cmd:hor}{cmd:izon(}{it:#}{cmd:)}}forecast horizon {it:H} for cumulative dynamic
-multipliers (2 to 100); default is {cmd:horizon(20)}{p_end}
-{synopt :{cmd:dmg}{cmd:raph(}{it:filename}{cmd:)}}export dynamic multiplier graph to file
-({cmd:.png}, {cmd:.pdf}, {cmd:.gph}, {cmd:.eps}){p_end}
+{syntab:Inference & Dynamic Multipliers}
+{synopt :{opt boot:strap(#)}}number of Rademacher panel wild bootstrap replications; default is {cmd:0} (asymptotic){p_end}
+{synopt :{opt seed(#)}}random-number seed for panel wild bootstrap; default is {cmd:seed(12345)}{p_end}
+{synopt :{opt dmp:lot}}plot asymmetric cumulative dynamic multipliers{p_end}
+{synopt :{opt hor:izon(#)}}horizon {it:H} for dynamic multipliers (2 to 100); default is {cmd:horizon(20)}{p_end}
+{synopt :{opt dmg:raph(filename)}}save dynamic multiplier graph to {it:filename} (implies {cmd:dmplot}){p_end}
 
-{syntab:Bootstrap & export}
-{synopt :{cmd:boot}{cmd:strap(}{it:#}{cmd:)}}number of Rademacher Panel Wild Bootstrap
-replications; default is {cmd:bootstrap(0)} (asymptotic){p_end}
-{synopt :{cmd:seed(}{it:#}{cmd:)}}random number seed for Panel Wild Bootstrap; default is
-{cmd:seed(12345)}{p_end}
-{synopt :{cmd:exportu}{cmd:nit(}{it:filename}{cmd:)}}export unit-specific long-run and
-short-run tables to {cmd:.xlsx} or {cmd:.docx}{p_end}
-{synopt :{opt replace}}overwrite existing {cmd:exportunit()} or {cmd:dmgraph()} file{p_end}
-{synopt :{cmd:level(}{it:#}{cmd:)}}set confidence level; default is {cmd:level(95)}{p_end}
+{syntab:Export & Reporting}
+{synopt :{opt exportu:nit(filename)}}export unit-specific long-run and short-run estimates to Excel ({cmd:.xlsx}) or Word ({cmd:.docx}){p_end}
+{synopt :{opt replace}}overwrite existing files specified in {cmd:dmgraph()} or {cmd:exportunit()}{p_end}
+{synopt :{opt level(#)}}set confidence level; default is {cmd:level(95)}{p_end}
 {synoptline}
 {p2colreset}{...}
-{p 4 6 2}* {cmd:asym(}{varlist}{cmd:)} is required and must be a subset of
-{indepvars}.{p_end}
-{p 4 6 2}Data must be {helpb xtset} prior to running {cmd:csfnardl}, with at least 2 valid
-cross-sectional groups ({cmd:N_g >= 2}) remaining after lag generation. Requires Stata
-15.0 or higher.{p_end}
+{p 4 6 2}* {opt asym(varlist)} is required.{p_end}
+{p 4 6 2}You must {helpb xtset} your data before using {cmd:csfnardl}.{p_end}
+{p 4 6 2}{it:depvar} and {it:indepvars} may contain time-series operators.{p_end}
 
 
 {marker description}{...}
 {title:Description}
 
 {pstd}
-{cmd:csfnardl} estimates the Cross-Sectionally Augmented Fourier Nonlinear Panel
-Autoregressive Distributed Lag (CS-Fourier-NARDL) model. The command integrates five
-econometric components in a unified framework:{p_end}
+{cmd:csfnardl} estimates a Cross-Sectionally Augmented Fourier Nonlinear Panel Autoregressive Distributed Lag (CS-Fourier-NARDL) model for heterogeneous dynamic panels. It jointly addresses four major features of macro-panel and financial time-series data:
 
-{phang2}
-{bf:1. Nonlinear Panel ARDL Decomposition} ({help csfnardl##shin2014:Shin et al., 2014};
-{help csfnardl##salisu2017:Salisu & Isah, 2017}): Decomposes variables specified in
-{cmd:asym()} into cumulative positive ({it:varname}{cmd:_pos}) and negative
-({it:varname}{cmd:_neg}) partial sum processes within a heterogeneous panel ARDL
-framework to capture asymmetric long-run and short-run elasticities.{p_end}
+{phang2}1. {bf:Short- and long-run nonlinearity/asymmetry} via positive and negative partial sum decompositions of selected regressors ({help csfnardl##references:Shin, Yu, and Greenwood-Nimmo 2014}).{p_end}
 
-{phang2}
-{bf:2. Smooth Structural Breaks} ({help csfnardl##enders2012:Enders & Lee, 2012}):
-Incorporates unit-specific low-frequency trigonometric Fourier terms
-sin(2*pi*{it:k}*{it:t}/{it:T_i}) and cos(2*pi*{it:k}*{it:t}/{it:T_i}) to approximate
-unknown smooth structural breaks without requiring pre-specified break dates, where
-{it:t} is the within-panel time index and {it:T_i} is the panel-specific sample
-length.{p_end}
+{phang2}2. {bf:Unobserved common factors and cross-sectional dependence} by augmenting the unit-level error-correction regressions with cross-sectional averages of the dependent variable, symmetric regressors, and partial-sum components, along with their lags ({help csfnardl##references:Chudik and Pesaran 2015}). An optional observable common factor ({opt global()}) can also be included.{p_end}
 
-{phang2}
-{bf:3. Cross-Sectional Dependence & Observable Global Factor}
-({help csfnardl##chudik2015:Chudik & Pesaran, 2015};
-{help csfnardl##pesaran2006:Pesaran, 2006}): Augments the dynamic specification with
-contemporaneous cross-sectional averages (CSA) of the dependent variable, symmetric
-regressors, and decomposed partial sums, optionally combined with an observable global
-factor ({cmd:global()}), along with {cmd:csalags(#)} lags, supporting Mean Group
-({cmd:mg}) and Pooled Mean Group ({cmd:pmg}) estimation.{p_end}
+{phang2}3. {bf:Smooth structural breaks and nonlinear deterministic trends} approximated using low-frequency trigonometric Fourier terms {it:sin(2*pi*k*t/T)} and {it:cos(2*pi*k*t/T)} for {it:k = 1, ..., fourier} ({help csfnardl##references:Enders and Lee 2012}).{p_end}
 
-{phang2}
-{bf:4. Panel Wild Bootstrap Inference}: Implements a Rademacher Wild Bootstrap using
-common time-period weights {it:w_t} in {c 123}-1, +1{c 125} across all cross-sectional
-units to preserve cross-sectional error dependence and compute empirical covariance
-matrices and two-sided {it:p}-values.{p_end}
+{phang2}4. {bf:Slope heterogeneity} via either the Mean Group ({cmd:mg}) estimator ({help csfnardl##references:Pesaran and Smith 1995}), which averages unit-specific long-run and short-run parameters across panels, or the Pooled Mean Group ({cmd:pmg}) estimator ({help csfnardl##references:Pesaran, Shin, and Smith 1999}), which constrains long-run elasticities to be homogeneous across units while allowing short-run dynamics, error-correction speeds, Fourier coefficients, and factor loadings to vary across units.{p_end}
 
-{phang2}
-{bf:5. Asymmetric Dynamic Multipliers} ({help csfnardl##shin2014:Shin et al., 2014}):
-Recursively computes cumulative dynamic multipliers {it:m_h}(+) and {it:m_h}(-) over
-horizon {it:h} = 0, 1, ..., {it:H}, tracing the asymmetric adjustment path from short-run
-impact to long-run equilibrium, with optional empirical bootstrap percentile confidence
-bands for the asymmetry curve {it:m_h}(+) - {it:m_h}(-).{p_end}
+{pstd}
+After estimation, {cmd:csfnardl} automatically performs Wald tests for long-run asymmetry ({it:H0: theta_pos = theta_neg}) and short-run cumulative asymmetry ({it:H0: sum(pi_pos) = sum(pi_neg)}), computes asymmetric cumulative dynamic multipliers over horizon {it:H}, and optionally conducts Mata-accelerated Rademacher panel wild bootstrap inference ({help csfnardl##references:Wu 1986}; {help csfnardl##references:Mammen 1993}) that preserves cross-sectional error dependence.
 
 
 {marker options}{...}
 {title:Options}
 
-{dlgtab:Model specification}
+{dlgtab:Model}
 
 {phang}
-{cmd:asym(}{varlist}{cmd:)} specifies which independent variables from {indepvars}
-should be partitioned into cumulative positive ({it:varname}{cmd:_pos} =
-sum(max(D.{it:varname}, 0))) and negative ({it:varname}{cmd:_neg} =
-sum(min(D.{it:varname}, 0))) partial sum processes. All variables in {cmd:asym()} must
-appear in {indepvars}. Variables in {indepvars} not listed in {cmd:asym()} enter
-symmetrically.{p_end}
+{opt asym(varlist)} specifies the independent variables to be decomposed into positive ({it:x_pos}) and negative ({it:x_neg}) partial sum processes. Every variable listed in {cmd:asym()} must also appear in {it:indepvars}. Variables in {it:indepvars} not listed in {cmd:asym()} enter linearly (symmetrically).
 
 {phang}
-{cmd:estimator(}{it:string}{cmd:)} specifies the panel estimator:{p_end}
+{opt estimator(string)} specifies the panel estimator:
+{p_end}
 
-{phang2}
-{cmd:mg} computes the {help csfnardl##pesaran1995:Pesaran and Smith (1995)} Mean Group
-estimator by estimating unit-specific ARDL regressions via OLS, computing unit-level
-long-run elasticities {it:theta_i} = -{it:beta_i} / {it:phi_i} with Delta-method
-standard errors, and averaging parameters across panels with non-parametric cross-unit
-covariance (default).{p_end}
+{phang2}{cmd:mg} (the default) computes the Cross-Sectionally Augmented Fourier NARDL Mean Group estimator by estimating unit-specific error-correction models and averaging parameters across all {it:N} units. Long-run unit standard errors are computed via the delta method, and group-mean covariance is estimated nonparametrically across units.{p_end}
 
-{phang2}
-{cmd:pmg} computes the {help csfnardl##pesaran1999:Pesaran, Shin, and Smith (1999)}
-Pooled Mean Group estimator via iterative concentrated least squares (convergence
-tolerance 1e-6, maximum 100 iterations), pooling long-run elasticities across all
-units while allowing short-run dynamics, error correction speeds, Fourier terms, and
-CSA/global factor loadings to vary by unit.{p_end}
+{phang2}{cmd:pmg} computes the Pooled Mean Group estimator via iterative concentrated least squares, restricting long-run elasticities ({it:Long_Run}) to be identical across units while leaving short-run parameters ({it:Short_Run}), error-correction terms ({cmd:ECT}), Fourier terms, and cross-sectional averages unrestricted.{p_end}
 
 {phang}
-{cmd:lags(}{it:#}{cmd:)} specifies the lag order {it:p} = {it:q} for the short-run ARDL
-dynamics (lags 1 to {it:p}-1 of {cmd:D.}{depvar} and lags 0 to {it:p} of
-{cmd:D.}{it:indepvar}). Default is {cmd:lags(1)}.{p_end}
+{opt lags(#)} sets the ARDL lag order {it:p} for short-run first-differenced terms. Specifically, {it:p - 1} lags of {it:D.depvar} and {it:0} through {it:p} lags of first-differenced regressors are included. Default is {cmd:lags(1)}.
 
 {phang}
-{cmd:csalags(}{it:#}{cmd:)} specifies the number of lags of cross-sectional averages
-(and of {cmd:global()}, if specified) included to filter common factors. Default is
-{cmd:csalags(2)}.{p_end}
+{opt csalags(#)} sets the number of lags of the cross-sectional averages (and of {opt global()}, if specified) included to filter unobserved common factors. Default is {cmd:csalags(2)}.
 
 {phang}
-{cmd:global(}{varname}{cmd:)} specifies an observable common global variable (such as
-global oil prices, world GDP growth, or global financial stress) to include
-contemporaneously and with {cmd:csalags(#)} lags alongside the cross-sectional
-averages in each unit-specific equation.{p_end}
+{opt global(varname)} specifies an observed common global shock or factor (e.g., global oil prices, VIX, or world interest rate) that is common across panels. It is included contemporaneously and up to {opt csalags(#)} lags alongside the cross-sectional averages. {it:varname} must not be included in {it:indepvars}.
 
 {phang}
-{cmd:fourier(}{it:#}{cmd:)} specifies the number of Fourier frequencies {it:k} (allowed
-integer values: {cmd:0} to {cmd:5}). Setting {cmd:fourier(0)} omits the Fourier terms.
-Default is {cmd:fourier(1)}.{p_end}
+{opt fourier(#)} sets the cumulative Fourier frequency {it:k} (integer from {cmd:0} to {cmd:5}). Setting {cmd:fourier(0)} omits Fourier terms; {cmd:fourier(1)} includes {it:sin(2*pi*t/T)} and {it:cos(2*pi*t/T)}; {cmd:fourier(k)} includes frequencies {it:1, ..., k}. Default is {cmd:fourier(1)}.
 
-{dlgtab:Automatic selection}
+{dlgtab:Automatic Selection}
 
 {phang}
-{opt autolag} performs a grid search over ARDL lag orders from 1 to {cmd:maxlag(#)} on
-a common estimation sample defined by the maximum lag order, selecting the
-specification minimizing the average unit-level information criterion.{p_end}
+{opt autolag} activates a grid search from {cmd:1} to {opt maxlag(#)} to select the ARDL lag order {it:p} that minimizes the average unit-level information criterion specified in {opt ic()}.
 
 {phang}
-{opt autofourier} performs a grid search over Fourier frequencies {it:k} from 1 to
-{cmd:maxfourier(#)} on the common estimation sample, selecting the frequency minimizing
-the average unit-level information criterion. Can be combined with {cmd:autolag} for a
-two-dimensional grid search.{p_end}
+{opt autofourier} activates a grid search from {cmd:1} to {opt maxfourier(#)} to select the Fourier frequency {it:k} that minimizes the average unit-level information criterion specified in {opt ic()}. Can be combined with {opt autolag} for a joint 2D grid search over {it:(p, k)}.
 
 {phang}
-{cmd:maxlag(}{it:#}{cmd:)} sets the upper bound for {cmd:autolag} (allowed integer
-values: {cmd:1} to {cmd:8}). Default is {cmd:maxlag(3)}.{p_end}
+{opt maxlag(#)} sets the upper bound for {opt autolag} (allowed range: {cmd:1} to {cmd:8}). Default is {cmd:maxlag(3)}.
 
 {phang}
-{cmd:maxfourier(}{it:#}{cmd:)} sets the upper bound for {cmd:autofourier} (allowed
-integer values: {cmd:1} to {cmd:5}). Default is {cmd:maxfourier(3)}.{p_end}
+{opt maxfourier(#)} sets the upper bound for {opt autofourier} (allowed range: {cmd:1} to {cmd:5}). Default is {cmd:maxfourier(3)}.
 
 {phang}
-{cmd:ic(}{it:string}{cmd:)} selects the information criterion used when {cmd:autolag} or
-{cmd:autofourier} is specified: {cmd:bic} (default) or {cmd:aic}.{p_end}
+{opt ic(string)} specifies the information criterion used when {opt autolag} or {opt autofourier} is invoked: {cmd:bic} (Bayesian information criterion, default) or {cmd:aic} (Akaike information criterion).
 
-{dlgtab:Dynamic multipliers}
-
-{phang}
-{opt dmplot} generates and displays asymmetric dynamic multiplier graphs showing
-cumulative responses to positive shocks {it:m_h}(+), negative shocks {it:m_h}(-), and
-their difference {it:m_h}(+) - {it:m_h}(-) over {it:h} = 0, ..., {cmd:horizon(#)}. For
-{cmd:mg}, dynamic multipliers are computed per unit and averaged across units; for
-{cmd:pmg}, multipliers are evaluated at the pooled parameter estimates.
-When {cmd:bootstrap(#)} > 0, empirical percentile confidence bands for the asymmetry
-difference are plotted.{p_end}
+{dlgtab:Inference & Dynamic Multipliers}
 
 {phang}
-{cmd:horizon(}{it:#}{cmd:)} sets the maximum forecast horizon {it:H} (allowed integer
-values: {cmd:2} to {cmd:100}) for dynamic multiplier computation. Default is
-{cmd:horizon(20)}.{p_end}
+{opt bootstrap(#)} specifies the number of Rademacher panel wild bootstrap replications used to compute empirical covariance matrices, two-sided bootstrap p-values, and percentile confidence bands for the asymmetric dynamic multipliers. A single Rademacher weight {it:w_t in {-1, +1}} is drawn per time period {it:t} and applied across all cross-sectional units simultaneously to preserve cross-sectional residual correlation. Default is {cmd:bootstrap(0)} (asymptotic inference).
 
 {phang}
-{cmd:dmgraph(}{it:filename}{cmd:)} exports the dynamic multiplier graph (or combined
-multi-panel graph named {cmd:_dm_combined} when multiple variables are in {cmd:asym()})
-to {it:filename} (supports {cmd:.png}, {cmd:.pdf}, {cmd:.gph}, {cmd:.eps}).
-Automatically implies {cmd:dmplot}.{p_end}
-
-{dlgtab:Bootstrap & export}
-{phang}
-{cmd:bootstrap(}{it:#}{cmd:)} specifies the number of Rademacher Panel Wild Bootstrap
-replications. For each replication {it:b}, a common Rademacher weight {it:w_t} in
-{c 123}-1, +1{c 125} is drawn per time period {it:t} across all cross-sectional units
-{it:i} = 1, ..., {it:N} to preserve cross-sectional covariance, generating bootstrap
-dependent observations {it:dy*_it} = {it:yhat_it} + {it:w_t} * {it:e_it}. Replaces
-{cmd:e(V)} with the bootstrap covariance matrix and computes centered empirical
-two-sided {it:p}-values. Default is {cmd:bootstrap(0)} (asymptotic inference).{p_end}
+{opt seed(#)} sets the random-number generator seed for reproducible bootstrap results. Default is {cmd:seed(12345)}.
 
 {phang}
-{cmd:seed(}{it:#}{cmd:)} sets the random seed for reproducible Panel Wild Bootstrap
-results. Default is {cmd:seed(12345)}.{p_end}
+{opt dmplot} generates graphs of the cumulative dynamic multipliers over horizons {it:h = 0, 1, ..., horizon} for positive shocks, negative shocks, and their difference (asymmetry). If {opt bootstrap(#)} > 0, empirical percentile confidence intervals for the asymmetry curve are shaded. When multiple variables are specified in {opt asym()}, individual plots are combined into a single panel graph.
 
 {phang}
-{cmd:exportunit(}{it:filename}{cmd:)} exports unit-specific long-run and short-run
-coefficient and standard error tables (including unit-level Delta-method standard
-errors for long-run coefficients) to an Excel workbook ({cmd:.xlsx}, saved across 4
-worksheets: {cmd:Long_Run_Coef}, {cmd:Long_Run_SE}, {cmd:Short_Run_Coef},
-{cmd:Short_Run_SE}) or a landscape letter-size Microsoft Word document ({cmd:.docx},
-formatted as 4 bordered tables). Note: For {cmd:pmg}, long-run entries reflect the
-pooled estimates.{p_end}
+{opt horizon(#)} sets the maximum forecast horizon {it:H} (from {cmd:2} to {cmd:100}) for computing dynamic multipliers. Default is {cmd:horizon(20)}.
 
 {phang}
-{opt replace} allows {cmd:exportunit()} and {cmd:dmgraph()} to overwrite existing
-files.{p_end}
+{opt dmgraph(filename)} exports the dynamic multiplier plot to {it:filename} (e.g., {cmd:.png}, {cmd:.pdf}, {cmd:.eps}). Specifying {cmd:dmgraph()} automatically enables {opt dmplot}.
+{dlgtab:Export & Reporting}
 
 {phang}
-{cmd:level(}{it:#}{cmd:)} sets the confidence level for parameter tables and bootstrap
-dynamic multiplier confidence bands; default is {cmd:level(95)}.{p_end}
+{opt exportunit(filename)} exports four tables of unit-specific estimates (long-run coefficients, long-run standard errors, short-run coefficients including ECT, and short-run standard errors) to an Excel workbook ({cmd:.xlsx}) across four sheets or to a Word document ({cmd:.docx}) in landscape orientation. Value labels attached to the panel identifier are automatically used as row names.
 
+{phang}
+{opt replace} permits {opt dmgraph()} and {opt exportunit()} to overwrite existing files.
 
-{marker remarks}{...}
-{title:Remarks}
-{pstd}
-{bf:Equation structure and parameter naming}{p_end}
-{pstd}
-{cmd:csfnardl} posts a two-equation parameter vector {cmd:e(b)} with equation names
-{cmd:Long_Run} and {cmd:Short_Run}:{p_end}
-{phang2}
-{cmd:Long_Run}: Contains long-run elasticities for symmetric variables ({it:varname})
-and decomposed asymmetric variables ({it:varname}{cmd:_pos} and
-{it:varname}{cmd:_neg}), defined as {it:theta} = -{it:beta} / {it:phi}.{p_end}
-{phang2}
-{cmd:Short_Run}: Contains the error correction speed of adjustment ({cmd:ECT},
-corresponding to {cmd:L.}{depvar}), lagged dependent variable differences
-({cmd:LD1_}{depvar}, ..., {cmd:LD}{it:p-1}{cmd:_}{depvar} when {cmd:lags()} > 1),
-contemporaneous regressor differences ({cmd:D_}{it:varname},
-{cmd:D_}{it:varname}{cmd:_pos}, {cmd:D_}{it:varname}{cmd:_neg}), and lagged regressor
-differences ({cmd:LD1_}{it:varname}, ..., {cmd:LD}{it:p}{cmd:_}{it:varname}).{p_end}
-{pstd}
-{bf:Built-in asymmetry Wald tests}{p_end}
-{pstd}
-Following estimation, {cmd:csfnardl} automatically conducts and displays two Wald tests
-for each variable in {cmd:asym()}:{p_end}
-{phang2}
-1. Long-run asymmetry testing H0: {cmd:[Long_Run]}{it:varname}{cmd:_pos} =
-{cmd:[Long_Run]}{it:varname}{cmd:_neg}.{p_end}
-{phang2}
-2. Short-run cumulative asymmetry testing H0: sum_(l=0)^(p) {it:pi}_(l,pos) =
-sum_(l=0)^(p) {it:pi}_(l,neg).{p_end}
+{phang}
+{opt level(#)} specifies the confidence level, as a percentage, for confidence intervals and dynamic multiplier error bands. The default is {cmd:level(95)} or as set by {helpb set level}.
 
 
 {marker examples}{...}
 {title:Examples}
-{pstd}Setup panel dataset{p_end}
-{phang2}{cmd:. webuse grunfeld, clear}{p_end}
-{phang2}{cmd:. xtset company year}{p_end}
-{pstd}Log transformation{p_end}
-{phang2}{cmd:. gen linvest = ln(invest)}{p_end}
-{phang2}{cmd:. gen lmvalue = ln(mvalue)}{p_end}
-{phang2}{cmd:. gen lkstock = ln(kstock)}{p_end}
-{pstd}Mean Group CS-Fourier-NARDL with 500 Wild Bootstrap replications and dynamic
-multiplier plot{p_end}
-{phang2}{cmd:. csfnardl linvest lmvalue, asym(lmvalue) estimator(mg) lags(1)}
-{cmd:csalags(1) fourier(1) bootstrap(500) dmplot horizon(15)}{p_end}
-{pstd}Pooled Mean Group CS-Fourier-NARDL with 500 Wild Bootstrap replications and
-saved multiplier graph{p_end}
-{phang2}{cmd:. csfnardl linvest lmvalue, asym(lmvalue) estimator(pmg) lags(1)}
-{cmd:csalags(1) fourier(1) bootstrap(500) dmgraph("dm_plot.png") replace}{p_end}
-{pstd}Pooled Mean Group CS-NARDL without Fourier terms{p_end}
-{phang2}{cmd:. csfnardl linvest lmvalue, asym(lmvalue) estimator(pmg) lags(1)}
-{cmd:csalags(1) fourier(0) bootstrap(500) dmgraph("dm_plot.png") replace}{p_end}
-{pstd}CS-Fourier-NARDL with an observable global factor{p_end}
-{phang2}{cmd:. bysort year: egen glob_mvalue = mean(lmvalue)}{p_end}
-{phang2}{cmd:. csfnardl linvest lmvalue, asym(lmvalue) estimator(mg) lags(1)}
-{cmd:csalags(1) global(glob_mvalue) fourier(1)}{p_end}
+{pstd}Setup panel structure{p_end}
+{phang2}{cmd:. xtset id time}{p_end}
+{pstd}1. Mean Group CS-Fourier-NARDL with one asymmetric regressor ({cmd:x1}) and one symmetric regressor ({cmd:x2}){p_end}
+{phang2}{cmd:. csfnardl y x1 x2, asym(x1) estimator(mg) lags(1) csalags(2) fourier(1)}{p_end}
+{pstd}2. Pooled Mean Group estimation with an observable global shock ({cmd:global_oil}){p_end}
+{phang2}{cmd:. csfnardl y x1 x2, asym(x1) estimator(pmg) lags(1) csalags(1) fourier(1) global(global_oil)}{p_end}
+{pstd}3. Joint automatic selection of ARDL lag order and Fourier frequency using BIC{p_end}
+{phang2}{cmd:. csfnardl y x1 x2, asym(x1) estimator(mg) autolag autofourier maxlag(3) maxfourier(3) ic(bic)}{p_end}
+{pstd}4. Wild bootstrap inference (500 replications), dynamic multiplier plot, and Excel export of unit-level estimates{p_end}
+{phang2}{cmd:. csfnardl y x1 x2, asym(x1) estimator(mg) lags(1) csalags(1) fourier(1) bootstrap(500) seed(42) horizon(15) dmplot dmgraph("dm_plot.png") exportunit("unit_results.xlsx") replace}{p_end}
+{pstd}5. Multiple asymmetric regressors under PMG with Word export{p_end}
+{phang2}{cmd:. csfnardl y x1 x2, asym(x1 x2) estimator(pmg) bootstrap(500) dmgraph("dm_combined.png") exportunit("unit_results.docx") replace}{p_end}
 
 
 {marker results}{...}
 {title:Stored results}
+
 {pstd}
 {cmd:csfnardl} stores the following in {cmd:e()}:{p_end}
+
 {synoptset 22 tabbed}{...}
 {synopthdr:Scalars}
 {synoptline}
 {synopt:{cmd:e(N)}}number of observations{p_end}
-{synopt:{cmd:e(N_g)}}number of cross-sectional groups{p_end}
-{synopt:{cmd:e(N_clust)}}number of cross-sectional clusters ({cmd:N_g}){p_end}
-{synopt:{cmd:e(df_r)}}residual degrees of freedom ({cmd:N_g} - 1){p_end}
-{synopt:{cmd:e(lags)}}selected or specified ARDL lag order{p_end}
-{synopt:{cmd:e(csalags)}}number of cross-sectional average lags{p_end}
+{synopt:{cmd:e(N_g)}}number of panel groups (units){p_end}
+{synopt:{cmd:e(N_clust)}}number of panel groups (units){p_end}
+{synopt:{cmd:e(df_r)}}residual degrees of freedom ({it:N_g - 1}){p_end}
+{synopt:{cmd:e(lags)}}selected or specified ARDL lag order {it:p}{p_end}
+{synopt:{cmd:e(csalags)}}lag order of cross-sectional averages{p_end}
 {synopt:{cmd:e(fourier)}}selected or specified Fourier frequency {it:k}{p_end}
-{synopt:{cmd:e(bootstrap)}}number of Wild Bootstrap replications{p_end}
-{synopt:{cmd:e(horizon)}}dynamic multiplier forecast horizon {it:H}{p_end}
+{synopt:{cmd:e(bootstrap)}}number of bootstrap replications ({cmd:0} if asymptotic){p_end}
+{synopt:{cmd:e(horizon)}}horizon {it:H} for dynamic multipliers{p_end}
 {synoptline}
 {p2colreset}{...}
+
+
 {synoptset 22 tabbed}{...}
 {synopthdr:Macros}
 {synoptline}
 {synopt:{cmd:e(cmd)}}{cmd:csfnardl}{p_end}
-{synopt:{cmd:e(author)}}Afees Salisu{p_end}
 {synopt:{cmd:e(depvar)}}name of dependent variable{p_end}
-{synopt:{cmd:e(estimator)}}estimator ({cmd:mg} or {cmd:pmg}){p_end}
+{synopt:{cmd:e(estimator)}}{cmd:mg} or {cmd:pmg}{p_end}
 {synopt:{cmd:e(asym)}}list of asymmetric variables{p_end}
-{synopt:{cmd:e(global)}}name of observable global factor (if specified){p_end}
+{synopt:{cmd:e(global)}}name of global factor variable (if specified){p_end}
+{synopt:{cmd:e(author)}}{cmd:Afees Salisu}{p_end}
 {synopt:{cmd:e(properties)}}{cmd:b V}{p_end}
 {synoptline}
 {p2colreset}{...}
+
+
 {synoptset 22 tabbed}{...}
 {synopthdr:Matrices}
 {synoptline}
-{synopt:{cmd:e(b)}}coefficient vector ({cmd:Long_Run} equation with
-{it:varname}{cmd:_pos}/{it:varname}{cmd:_neg}; {cmd:Short_Run} equation with
-{cmd:ECT}, {cmd:D_}{it:varname}, and {cmd:LD#_}{it:varname}){p_end}
-{synopt:{cmd:e(V)}}variance-covariance matrix of the estimators (replaced by
-bootstrap covariance if {cmd:bootstrap()} > 0){p_end}
-{synopt:{cmd:e(lr_asym)}}n_asym x 3 matrix of long-run asymmetry Wald test results
-({cmd:Diff_Mean}, {cmd:Chi2}, {cmd:P_value}){p_end}
-{synopt:{cmd:e(sr_asym)}}n_asym x 3 matrix of short-run cumulative asymmetry Wald test
-results ({cmd:Diff_Mean}, {cmd:Chi2}, {cmd:P_value}){p_end}
-{synopt:{cmd:e(dm_}{it:varname}{cmd:)}}(H+1) x 6 matrix of dynamic multipliers
-({cmd:Horizon}, {cmd:DM_Pos}, {cmd:DM_Neg}, {cmd:DM_Diff}, {cmd:CI_Low},
-{cmd:CI_High}){p_end}
-{synopt:{cmd:e(unit_b)}}N_g x K matrix of unit-specific long-run and short-run
-coefficients{p_end}
-{synopt:{cmd:e(unit_se)}}N_g x K matrix of unit-specific standard errors{p_end}
-{synopt:{cmd:e(p_boot)}}1 x K vector of empirical two-sided Wild Bootstrap
-{it:p}-values (if {cmd:bootstrap()} > 0){p_end}
-{synopt:{cmd:e(boot_reps)}}B x K matrix of bootstrap parameter replications (if
-{cmd:bootstrap()} > 0){p_end}
+{synopt:{cmd:e(b)}}coefficient vector (multi-equation: {cmd:Long_Run} and {cmd:Short_Run}){p_end}
+{synopt:{cmd:e(V)}}variance-covariance matrix of estimators{p_end}
+{synopt:{cmd:e(unit_b)}}matrix of unit-specific long-run and short-run coefficients ({it:N_g x K}){p_end}
+{synopt:{cmd:e(unit_se)}}matrix of unit-specific long-run and short-run standard errors ({it:N_g x K}){p_end}
+{synopt:{cmd:e(lr_asym)}}long-run asymmetry Wald test results ({cmd:Diff_Mean}, {cmd:Chi2}, {cmd:P_value}){p_end}
+{synopt:{cmd:e(sr_asym)}}short-run cumulative asymmetry Wald test results ({cmd:Diff_Mean}, {cmd:Chi2}, {cmd:P_value}){p_end}
+{synopt:{cmd:e(dm_}{it:varname}{cmd:)}}dynamic multiplier matrix ({it:(H+1) x 6}: {cmd:Horizon}, {cmd:DM_Pos}, {cmd:DM_Neg}, {cmd:DM_Diff}, {cmd:CI_Low}, {cmd:CI_High}) for each variable in {cmd:asym()}{p_end}
+{synopt:{cmd:e(p_boot)}}empirical two-sided wild bootstrap p-values (if {cmd:bootstrap()} > 0){p_end}
+{synopt:{cmd:e(boot_reps)}}matrix of bootstrap parameter replications ({it:B x K}, if {cmd:bootstrap()} > 0){p_end}
 {synoptline}
 {p2colreset}{...}
+
+
 {synoptset 22 tabbed}{...}
 {synopthdr:Functions}
 {synoptline}
@@ -381,51 +225,43 @@ coefficients{p_end}
 
 {marker references}{...}
 {title:References}
+
 {marker chudik2015}{...}
 {phang}
-Chudik, A., and M. H. Pesaran. 2015.
-Common correlated effects estimation of heterogeneous dynamic panel data models with
-weakly exogenous regressors.
-{it:Journal of Econometrics} 188: 393-420.{p_end}
+Chudik, A., and M. H. Pesaran. 2015. Common correlated effects estimation of heterogeneous dynamic panel data models with weakly exogenous regressors. {it:Journal of Econometrics} 188: 393-420.{p_end}
+
 {marker enders2012}{...}
 {phang}
-Enders, W., and J. Lee. 2012.
-The flexible Fourier form and Dickey-Fuller type unit root tests.
-{it:Economics Letters} 117: 196-199.{p_end}
-{marker pesaran2006}{...}
+Enders, W., and J. Lee. 2012. The flexible Fourier form and Dickey-Fuller type unit root tests. {it:Economics Letters} 117: 196-199.{p_end}
+
+{marker mammen1993}{...}
 {phang}
-Pesaran, M. H. 2006.
-Estimation and inference in large heterogeneous panels with a multifactor error
-structure.
-{it:Econometrica} 74: 967-1012.{p_end}
-{marker pesaran1995}{...}
-{phang}
-Pesaran, M. H., and R. Smith. 1995.
-Estimating long-run relationships from dynamic heterogeneous panels.
-{it:Journal of Econometrics} 68: 79-113.{p_end}
+Mammen, E. 1993. Bootstrap and wild bootstrap for high dimensional linear models. {it:Annals of Statistics} 21: 255-285.{p_end}
+
 {marker pesaran1999}{...}
 {phang}
-Pesaran, M. H., Y. Shin, and R. P. Smith. 1999.
-Pooled mean group estimation of dynamic heterogeneous panels.
-{it:Journal of the American Statistical Association} 94: 621-634.{p_end}
-{marker salisu2017}{...}
+Pesaran, M. H., Y. Shin, and R. P. Smith. 1999. Pooled mean group estimation of dynamic heterogeneous panels. {it:Journal of the American Statistical Association} 94: 621-634.{p_end}
+
+{marker pesaran1995}{...}
 {phang}
-Salisu, A. A., and K. O. Isah. 2017.
-Revisiting the oil price and stock market nexus: A nonlinear Panel ARDL approach.
-{it:Economic Modelling} 66: 258-271.{p_end}
+Pesaran, M. H., and R. Smith. 1995. Estimating long-run relationships from dynamic heterogeneous panels. {it:Journal of Econometrics} 68: 79-113.{p_end}
+
 {marker shin2014}{...}
 {phang}
-Shin, Y., B. Yu, and M. Greenwood-Nimmo. 2014.
-Modelling asymmetric cointegration and dynamic multipliers in a nonlinear ARDL
-framework.
-In {it:Festschrift in Honor of Peter Schmidt: Econometric Methods and Applications},
-ed. R. C. Sickles and W. C. Horrace, 281-314. New York: Springer.{p_end}
+Shin, Y., B. Yu, and M. Greenwood-Nimmo. 2014. Modelling asymmetric cointegration and dynamic multipliers in a nonlinear ARDL framework. In {it:Festschrift in Honor of Peter Schmidt: Econometric Methods and Applications}, ed. R. C. Sickles and W. C. Horrace, 281-314. New York: Springer.{p_end}
+
+{marker wu1986}{...}
+{phang}
+Wu, C. F. J. 1986. Jackknife, bootstrap and other resampling methods in regression analysis. {it:Annals of Statistics} 14: 1261-1295.{p_end}
 
 
 {marker author}{...}
 {title:Author}
+
 {pstd}
 Afees Salisu{break}
 Centre for Econometrics and Applied Research (CEAR){break}
 Ibadan, Nigeria{break}
-{browse "mailto:aa.salisu@cear.org.ng":aa.salisu@cear.org.ng}{p_end}
+Email: {browse "mailto:aa.salisu@cear.org.ng":aa.salisu@cear.org.ng}{p_end}
+
+{hline}
