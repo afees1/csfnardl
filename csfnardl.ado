@@ -927,14 +927,14 @@ if "`cand_srx'" != "" drop `cand_srx'
     di as text "{hline 78}"
     ereturn matrix sr_asym = `sr_asym_mat'
 
-    // 14. Plot Asymmetric Dynamic Multipliers
+       // 14. Plot Asymmetric Dynamic Multipliers
     if "`dmplot'" != "" {
         preserve
-        clear
-        qui set obs `H1'
         local g_names ""
 
         foreach v of local asym {
+            clear
+            qui set obs `H1'
             tempname M_plot
             matrix `M_plot' = e(dm_`v')
             tempvar _hor _dmp _dmn _dmd _cil _cih
@@ -980,7 +980,6 @@ if "`cand_srx'" != "" drop `cand_srx'
                     graphregion(color(white)) plotregion(color(white)) name(`g_name', replace)
             }
             local g_names "`g_names' `g_name'"
-            drop `_hor' `_dmp' `_dmn' `_dmd' `_cil' `_cih'
         }
 
         if `n_asym' > 1 {
