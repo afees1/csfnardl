@@ -1,31 +1,30 @@
 v 3
-d 'CSFNARDL': Cross-Sectionally Augmented Fourier Nonlinear Panel ARDL
+d 'csfnardl': Cross-Sectionally Augmented Fourier Nonlinear Panel ARDL
 d
-d csfnardl estimates the Cross-Sectionally Augmented Fourier Nonlinear
-d Panel Autoregressive Distributed Lag (CS-Fourier-NARDL) model using
-d Mean Group (MG) and Pooled Mean Group (PMG) estimators. It simultaneously
-d accommodates long-run and short-run asymmetry via positive and negative
-d partial sum decompositions, smooth structural breaks via fractional or
-d cumulative Fourier terms, and cross-sectional dependence via leave-one-out
-d Common Correlated Effects (CCE) augmentation. Includes the panel supW
-d Fourier break test, panel T_asym asymmetry test, Kiviet bias-adjusted
-d recursive wild bootstrap inference, dynamic multiplier plots, and unit-level
-d table exports.
+d csfnardl estimates the Cross-Sectionally Augmented Fourier Nonlinear Panel
+d Autoregressive Distributed Lag (CS-Fourier-NARDL) model using either the
+d Mean Group (MG) or Pooled Mean Group (PMG) estimator. It accounts for
+d long-run and short-run asymmetry via positive and negative partial sum
+d decompositions, smooth structural breaks via fractional or cumulative
+d Fourier trigonometric approximations, and cross-sectional dependence via
+d Common Correlated Effects (CCE) augmentation.
 d
-d KW: panel ARDL
+d KW: csfnardl
+d KW: panel data
 d KW: nonlinear ARDL
 d KW: NARDL
 d KW: Fourier approximation
 d KW: cross-sectional dependence
-d KW: common correlated effects
-d KW: dynamic multipliers
+d KW: CCE
+d KW: mean group
+d KW: pooled mean group
 d
 d Requires: Stata version 15.0
 d
 d Distribution-Date: 20261227
 d
 d Author: Afees Salisu, Centre for Econometrics and Applied Research (CEAR), Ibadan, Nigeria
-d Support: email aa.salisu@cear.org.ng
+d Support: aa.salisu@cear.org.ng
 d
 f csfnardl.ado
 f csfnardl.sthlp
