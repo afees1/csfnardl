@@ -3,9 +3,11 @@
 `csfnardl` is a Stata command (written by **Afees Salisu**, Centre for Econometrics and Applied Research [CEAR], Ibadan, Nigeria) for estimating the **Cross-Sectionally Augmented Fourier Nonlinear Panel Autoregressive Distributed Lag (CS-Fourier-NARDL)** model using either the **Mean Group (MG)** or **Pooled Mean Group (PMG)** estimator.
 
 It simultaneously accounts for:
-1. **Long-run and short-run asymmetry** via positive and negative partial sum decompositions ($x^+_{it} = \sum \max(\Delta x_{it}, 0)$ and $x^-_{it} = \sum \min(\Delta x_{it}, 0)$) (Shin et al., 2014; Salisu & Isah, 2017).
+1. **Long-run and short-run asymmetry** via positive and negative partial sum decompositions:
+   $$x^+_{it} = \sum_{j=1}^{t} \max(\Delta x_{ij}, 0), \qquad x^-_{it} = \sum_{j=1}^{t} \min(\Delta x_{ij}, 0)$$
+   (Shin et al., 2014; Salisu & Isah, 2017).
 2. **Smooth structural breaks** of unknown form and timing via fractional or cumulative Fourier trigonometric approximations $\sin(2\pi k t / T)$ and $\cos(2\pi k t / T)$ (Becker et al., 2006; Enders & Lee, 2012a, 2012b; Salisu & Ndako, 2018).
-3. **Cross-sectional dependence** via Common Correlated Effects (CCE) augmentation using leave-one-out cross-sectional averages for $y_{t-1,-i}$ and $\Delta y_{t-\ell,-i}$, full-sample cross-sectional averages for $x^+_{t-1}, x^-_{t-1}, \Delta x^+_{t-\ell}, \Delta x^-_{t-\ell}$, and optional observable global factors (Chudik & Pesaran, 2015).
+3. **Cross-sectional dependence** via Common Correlated Effects (CCE) augmentation using leave-one-out cross-sectional averages for $y_{t-1,-i}$ and $\Delta y_{t-\ell,-i}$, full-sample cross-sectional averages for $x^+_{t-1}$, $x^-_{t-1}$, $\Delta x^+_{t-\ell}$, and $\Delta x^-_{t-\ell}$, and optional observable global factors (Chudik & Pesaran, 2015).
 
 ---
 
@@ -17,7 +19,7 @@ It simultaneously accounts for:
 You can install `csfnardl` directly in Stata from GitHub using a single command:
 
 ```stata
-net install csfnardl, from("https://raw.githubusercontent.com/<your-username>/<your-repo>/main/") replace
+net install csfnardl, from("https://raw.githubusercontent.com/afees1/csfnardl/main/") replace
 ```
 
 *(Ensure `csfnardl.ado`, `csfnardl.sthlp`, `stata.toc`, and `csfnardl.pkg` are hosted in the repository root.)*
@@ -82,8 +84,10 @@ csfnardl depvar indepvars [if] [in] , asym(varlist) [options]
 ## Diagnostic Tests & Methodology
 
 1. **Panel `supW` Fourier Structural Break Test:** Tests the joint significance of the Fourier terms ($H_0: \gamma_{1i} = \gamma_{2i} = 0$) across the frequency grid $[\text{kmin}, \text{kmax}]$ via partitioned regression.
-2. **Panel `T_asym` Long-Run Asymmetry Test:** Evaluates long-run asymmetry ($H_0: \theta^+_i = \theta^-_i$) at the optimal break frequency $k^*$ using the cross-sectional average of squared unit-level $t$-statistics: $T_{\text{asym}} = \frac{1}{N}\sum_{i=1}^N t_i^2$, alongside standard Wald ($\chi^2$) tests.
-3. **Short-Run Cumulative Asymmetry Wald Test:** Tests $H_0: \sum \pi^+_{i\ell} = \sum \pi^-_{i\ell}$ across short-run lags.
+2. **Panel `T_asym` Long-Run Asymmetry Test:** Evaluates long-run asymmetry ($H_0: \theta^+_i = \theta^-_i$) at the optimal break frequency $k^*$ using the cross-sectional average of squared unit-level $t$-statistics:
+   $$T_{\text{asym}} = \frac{1}{N} \sum_{i=1}^{N} t_i^2$$
+   alongside standard Wald ($\chi^2$) tests.
+3. **Short-Run Cumulative Asymmetry Wald Test:** Tests $H_0: \sum_{\ell} \pi^+_{i\ell} = \sum_{\ell} \pi^-_{i\ell}$ across short-run lags.
 4. **Kiviet/Nickell Bias-Adjusted Recursive Wild Bootstrap:** When `bootstrap(#) > 0`, computes null-imposed empirical p-values for `supW` and `T_asym` via recursive dynamic simulation, alongside unrestricted wild bootstrap standard errors for coefficients and percentile confidence bands for asymmetric dynamic multipliers.
 
 ---
