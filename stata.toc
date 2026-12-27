@@ -1,3 +1,6 @@
 v 3
-d Afees Salisu, Centre for Econometrics and Applied Research (CEAR), Ibadan, Nigeria
-p csfnardl Cross-Sectionally Augmented Fourier Nonlinear Panel ARDL (MG and PMG)
+d 'csfnardl': Cross-Sectionally Augmented Fourier Nonlinear Panel ARDL
+d Author: Afees Salisu, Centre for Econometrics and Applied Research (CEAR), Ibadan, Nigeria
+d Support: aa.salisu@cear.org.ng
+d
+p csfnardl Cross-Sectionally Augmented Fourier Nonlinear Panel ARDL (CS-Fourier-NARDL)
